@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shivneri Fort — Birthplace of a Legend</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --saffron: #E8640A; --deep: #C44B00; --gold: #C9922A;
+    --gold-light: #F0C060; --dark: #0E0A06; --dark2: #1A1209;
+    --stone: #3A2E1E; --parchment: #F5EDD8; --text: #E8DCC8; --muted: #9E8C6E;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--text); font-family: 'EB Garamond', Georgia, serif; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark2); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: linear-gradient(to bottom, rgba(14,10,6,0.97) 70%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(201,146,42,0.15); }
+  .nav-logo { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 600; color: var(--gold-light); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* HERO */
+  .hero { position: relative; height: 100vh; min-height: 600px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; animation: heroZoom 20s ease-in-out infinite alternate; }
+  @keyframes heroZoom { from { transform: scale(1.04); } to { transform: scale(1.12); } }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(14,10,6,0.55) 0%, rgba(14,10,6,0.2) 40%, rgba(14,10,6,0.82) 100%); }
+  .hero-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 85%, rgba(232,100,10,0.12) 0%, transparent 65%); }
+  .hero-content { position: relative; z-index: 2; text-align: center; padding: 0 24px; animation: fadeUp 1.4s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-label { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--saffron); margin-bottom: 20px; display: inline-block; border-top: 1px solid rgba(232,100,10,0.5); border-bottom: 1px solid rgba(232,100,10,0.5); padding: 6px 20px; }
+  .hero h1 { font-family: 'Cinzel Decorative', serif; font-size: clamp(2.8rem, 9vw, 7rem); font-weight: 900; line-height: 1; color: var(--parchment); text-shadow: 0 4px 40px rgba(201,146,42,0.5), 0 0 80px rgba(232,100,10,0.15); margin-bottom: 12px; }
+  .hero h1 span { color: var(--gold-light); }
+  .hero-subtitle { font-family: 'EB Garamond', serif; font-style: italic; font-size: clamp(1rem, 2.5vw, 1.4rem); color: var(--muted); margin-bottom: 44px; }
+  .hero-cta { display: inline-block; font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dark); background: linear-gradient(135deg, var(--gold-light), var(--saffron)); padding: 14px 40px; text-decoration: none; clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%); transition: filter 0.3s, transform 0.3s; }
+  .hero-cta:hover { filter: brightness(1.15); transform: translateY(-2px); }
+  .scroll-hint { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+  .scroll-hint::after { content: ''; display: block; width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+  .section-label { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--saffron); margin-bottom: 14px; }
+  .section-title { font-family: 'Cinzel Decorative', serif; font-size: clamp(1.8rem, 4vw, 3rem); color: var(--parchment); margin-bottom: 28px; line-height: 1.2; }
+  .section-title span { color: var(--gold-light); }
+  .divider { width: 80px; height: 2px; background: linear-gradient(to right, var(--saffron), var(--gold-light), transparent); margin-bottom: 32px; }
+  p { font-size: 1.1rem; line-height: 1.85; color: var(--text); max-width: 72ch; }
+
+  /* INTRO */
+  .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .intro-img-wrap { position: relative; }
+  .intro-img-wrap::before { content: ''; position: absolute; top: -14px; left: -14px; right: 14px; bottom: 14px; border: 1px solid rgba(201,146,42,0.25); pointer-events: none; z-index: 0; }
+  .intro-img-wrap::after { content: ''; position: absolute; top: 14px; left: 14px; right: -14px; bottom: -14px; border: 1px solid rgba(232,100,10,0.2); pointer-events: none; z-index: 0; }
+  .intro-img-wrap img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4/5; object-fit: cover; border: 2px solid rgba(201,146,42,0.35); filter: sepia(15%) contrast(1.06); display: block; }
+  .fact-chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .chip { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); border: 1px solid rgba(201,146,42,0.4); padding: 6px 16px; background: rgba(201,146,42,0.08); }
+
+  /* STATS */
+  .stats-band { background: linear-gradient(135deg, rgba(232,100,10,0.12), rgba(201,146,42,0.06)); border-top: 1px solid rgba(201,146,42,0.2); border-bottom: 1px solid rgba(201,146,42,0.2); padding: 60px 48px; }
+  .stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center; }
+  .stat-num { font-family: 'Cinzel Decorative', serif; font-size: 2.8rem; color: var(--gold-light); line-height: 1; margin-bottom: 8px; }
+  .stat-label { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
+
+  /* HISTORY */
+  .history-wrap { background: var(--dark2); }
+  .history-inner { max-width: 1200px; margin: 0 auto; padding: 100px 48px; }
+  .timeline { position: relative; margin-top: 60px; }
+  .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--saffron), var(--gold), transparent); transform: translateX(-50%); }
+  .tl-item { display: grid; grid-template-columns: 1fr 60px 1fr; margin-bottom: 60px; align-items: center; }
+  .tl-content { background: rgba(255,255,255,0.025); border: 1px solid rgba(201,146,42,0.18); padding: 28px 32px; transition: border-color 0.3s; }
+  .tl-content:hover { border-color: rgba(201,146,42,0.55); }
+  .tl-year { font-family: 'Cinzel Decorative', serif; font-size: 1.5rem; color: var(--gold-light); margin-bottom: 8px; }
+  .tl-text { font-size: 1rem; color: var(--muted); line-height: 1.75; max-width: 100%; }
+  .tl-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--saffron); border: 3px solid var(--dark2); box-shadow: 0 0 14px rgba(232,100,10,0.7); justify-self: center; }
+
+  /* GALLERY */
+  .gallery-wrap { padding: 100px 48px; background: var(--dark); }
+  .gallery-inner { max-width: 1200px; margin: 0 auto; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 60px; }
+  .g-item { position: relative; overflow: hidden; cursor: pointer; background: var(--stone); }
+  .g-item:nth-child(1) { grid-column: 1/3; }
+  .g-item:nth-child(4) { grid-column: 2/4; }
+  .g-item:nth-child(7) { grid-column: 1/3; }
+  .g-item img { width: 100%; height: 260px; object-fit: cover; display: block; filter: sepia(12%) contrast(1.08) brightness(0.88); transition: transform 0.6s ease, filter 0.4s; background: var(--stone); }
+  .g-item:nth-child(1) img, .g-item:nth-child(4) img, .g-item:nth-child(7) img { height: 340px; }
+  .g-item:hover img { transform: scale(1.07); filter: sepia(4%) contrast(1.1) brightness(1.02); }
+  .g-cap { position: absolute; bottom: 0; left: 0; right: 0; padding: 14px 18px; background: linear-gradient(to top, rgba(14,10,6,0.92) 0%, transparent 100%); font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light); transform: translateY(100%); transition: transform 0.35s ease; }
+  .g-item:hover .g-cap { transform: translateY(0); }
+  /* Broken image placeholder */
+  .g-item img.broken { object-fit: contain; padding: 20px; opacity: 0.3; }
+
+  /* ATTRACTIONS */
+  section#attractions { background: var(--dark2); max-width: 100%; }
+  .attr-inner { max-width: 1200px; margin: 0 auto; }
+  .attr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+  .attr-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(201,146,42,0.15); padding: 36px 28px; transition: border-color 0.3s, background 0.3s, transform 0.3s; position: relative; overflow: hidden; }
+  .attr-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(to right, transparent, var(--saffron), transparent); transform: scaleX(0); transition: transform 0.4s; }
+  .attr-card:hover::before { transform: scaleX(1); }
+  .attr-card:hover { border-color: rgba(201,146,42,0.4); background: rgba(201,146,42,0.04); transform: translateY(-4px); }
+  .attr-icon { font-size: 2rem; margin-bottom: 18px; }
+  .attr-title { font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--parchment); margin-bottom: 12px; font-weight: 600; letter-spacing: 0.05em; }
+  .attr-text { font-size: 0.95rem; color: var(--muted); line-height: 1.75; }
+
+  /* QUOTE */
+  .quote-band { position: relative; padding: 120px 48px; text-align: center; overflow: hidden; background: var(--dark2); }
+  .quote-bg { position: absolute; inset: 0; background-size: cover !important; background-position: center !important; opacity: 0.07; }
+  blockquote { position: relative; z-index: 2; font-family: 'Cinzel Decorative', serif; font-size: clamp(1.2rem, 3vw, 2rem); color: var(--parchment); max-width: 860px; margin: 0 auto; line-height: 1.6; }
+  .quote-attr { position: relative; z-index: 2; font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--saffron); margin-top: 28px; }
+
+  /* VISIT */
+  section#visit { background: var(--dark); }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; margin-top: 60px; }
+  .info-block { margin-bottom: 36px; }
+  .info-block h4 { font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--saffron); margin-bottom: 12px; }
+  .info-block p { font-size: 1rem; color: var(--muted); max-width: 100%; }
+  .visit-img-wrap img { width: 100%; aspect-ratio: 16/10; object-fit: cover; filter: sepia(18%) contrast(1.05); border: 1px solid rgba(201,146,42,0.25); display: block; }
+
+  /* FOOTER */
+  footer { background: var(--dark2); border-top: 1px solid rgba(201,146,42,0.15); padding: 60px 48px 36px; text-align: center; }
+  .footer-logo { font-family: 'Cinzel Decorative', serif; font-size: 1.6rem; color: var(--gold-light); margin-bottom: 20px; }
+  .footer-links { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; margin-bottom: 40px; }
+  .footer-links a { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-copy { font-size: 0.85rem; color: rgba(158,140,110,0.5); font-family: 'Cinzel', serif; letter-spacing: 0.08em; }
+  .gold-bar { width: 60px; height: 2px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 0 auto 32px; }
+
+  /* LIGHTBOX */
+  .lightbox { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(14,10,6,0.96); align-items: center; justify-content: center; }
+  .lightbox.active { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; border: 1px solid rgba(201,146,42,0.3); }
+  .lb-close { position: absolute; top: 24px; right: 32px; font-size: 1.6rem; color: var(--muted); cursor: pointer; transition: color 0.2s; line-height: 1; }
+  .lb-close:hover { color: var(--gold-light); }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section, .history-inner, .gallery-wrap { padding: 70px 24px; }
+    .intro-grid, .visit-grid { grid-template-columns: 1fr; gap: 40px; }
+    .timeline::before { left: 20px; }
+    .tl-item { grid-template-columns: 40px 1fr; }
+    .tl-item > :last-child:not(.tl-dot):not(.tl-content) { display: none; }
+    .stats-inner { grid-template-columns: repeat(2,1fr); }
+    .attr-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .g-item:nth-child(1), .g-item:nth-child(4), .g-item:nth-child(7) { grid-column: span 1; }
+    .g-item img, .g-item:nth-child(1) img, .g-item:nth-child(4) img, .g-item:nth-child(7) img { height: 200px; }
+    .quote-band { padding: 80px 24px; }
+    .stats-band { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Shivneri Fort</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#attractions">Explore</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-label">Junnar, Maharashtra · Est. 6th Century</div>
+    <h1>Shivneri <span>Fort</span></h1>
+    <p class="hero-subtitle">Where the legend of Chhatrapati Shivaji Maharaj began</p>
+    <a href="#about" class="hero-cta">Explore the Fort</a>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="intro-grid">
+    <div class="intro-img-wrap">
+      <img id="introImg" src="" alt="Shivneri Fort" loading="lazy"/>
+    </div>
+    <div>
+      <div class="section-label">About the Fort</div>
+      <h2 class="section-title">The <span>Sacred Birthplace</span></h2>
+      <div class="divider"></div>
+      <p>Shivneri Fort, located near Junnar in Pune district, Maharashtra, is one of the most historically significant forts in India. Rising majestically to an elevation of approximately 3,500 feet, it is revered across the nation as the birthplace of Chhatrapati Shivaji Maharaj, born here on 19 February 1630.</p>
+      <br/>
+      <p>The fort's strategic position in the Sahyadri mountain range made it a formidable stronghold. Its seven gates — each uniquely designed — formed a layered defensive system that made Shivneri virtually impregnable for centuries. Today it stands as a proud symbol of Maratha heritage and the spirit of Swarajya.</p>
+      <div class="fact-chips">
+        <span class="chip">Elevation: ~3,500 ft</span>
+        <span class="chip">District: Pune</span>
+        <span class="chip">Est. 6th Century</span>
+        <span class="chip">7 Gates</span>
+        <span class="chip">ASI Protected</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div><div class="stat-num">1630</div><div class="stat-label">Year Shivaji Was Born</div></div>
+    <div><div class="stat-num">7</div><div class="stat-label">Defensive Gates</div></div>
+    <div><div class="stat-num">3,500<span style="font-size:1.2rem">ft</span></div><div class="stat-label">Elevation Above Sea Level</div></div>
+    <div><div class="stat-num">16<span style="font-size:1.2rem">th c.</span></div><div class="stat-label">Maratha Peak Era</div></div>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div class="history-wrap" id="history">
+  <div class="history-inner">
+    <div class="section-label">Through the Ages</div>
+    <h2 class="section-title">A <span>Chronicle</span> of Glory</h2>
+    <div class="divider"></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-content"><div class="tl-year">6th Century</div><p class="tl-text">Believed constructed during the Satavahana dynasty era, Shivneri served as a key watchtower over ancient trade routes through the Naneghat pass in the Sahyadri mountains.</p></div>
+        <div class="tl-dot"></div><div></div>
+      </div>
+      <div class="tl-item">
+        <div></div><div class="tl-dot"></div>
+        <div class="tl-content"><div class="tl-year">1170 AD</div><p class="tl-text">The Yadava dynasty of Devagiri gained control of Shivneri, expanding and reinforcing its fortifications as a key pillar of their western Deccan defense network.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-content"><div class="tl-year">1443 AD</div><p class="tl-text">The Bahmani Sultanate captured Shivneri, integrating it into their Deccan empire. The fort passed through several sultanate hands over the next century of political upheaval.</p></div>
+        <div class="tl-dot"></div><div></div>
+      </div>
+      <div class="tl-item">
+        <div></div><div class="tl-dot"></div>
+        <div class="tl-content"><div class="tl-year">1595 AD</div><p class="tl-text">Maloji Raje Bhosale, grandfather of Shivaji Maharaj, served under the Ahmadnagar Sultanate and was eventually granted custodianship of Shivneri Fort and surrounding territories.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-content"><div class="tl-year">19 Feb 1630</div><p class="tl-text">Chhatrapati Shivaji Maharaj, son of Shahaji Bhosale and the great Jijabai, was born within Shivneri's walls — a moment that would forever change the course of Indian history.</p></div>
+        <div class="tl-dot"></div><div></div>
+      </div>
+      <div class="tl-item">
+        <div></div><div class="tl-dot"></div>
+        <div class="tl-content"><div class="tl-year">1632 AD</div><p class="tl-text">The Mughals captured the fort from the Nizam Shahi Sultanate. Shivaji and Jijabai had relocated to Pune, from where his legendary journey of Swarajya would begin in earnest.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery-wrap" id="gallery">
+  <div class="gallery-inner">
+    <div class="section-label">Visual Journey</div>
+    <h2 class="section-title">The <span>Gallery</span></h2>
+    <div class="divider"></div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</div>
+
+<!-- ATTRACTIONS -->
+<section id="attractions" style="padding: 100px 0;">
+  <div class="attr-inner" style="padding: 0 48px;">
+    <div class="section-label">Key Highlights</div>
+    <h2 class="section-title">What to <span>Explore</span></h2>
+    <div class="divider"></div>
+    <div class="attr-grid">
+      <div class="attr-card"><div class="attr-icon">🏛️</div><div class="attr-title">Shivaji's Birthplace Chamber</div><p class="attr-text">The sacred room where Chhatrapati Shivaji Maharaj was born is preserved within the fort, marked with statues of infant Shivaji and his mother Jijabai.</p></div>
+      <div class="attr-card"><div class="attr-icon">🚪</div><div class="attr-title">Seven Gates (Saat Darwaje)</div><p class="attr-text">Seven sequential gates — Maha, Pir, Parag, Hatti, Shivai, Kulap and Ganesh Darwaja — each a marvel of Maratha military architecture and defensive genius.</p></div>
+      <div class="attr-card"><div class="attr-icon">🛕</div><div class="attr-title">Shivai Devi Temple</div><p class="attr-text">A revered temple to the goddess Shivai, from whom Shivaji Maharaj derived his name. Jijabai prayed here for the birth of a son who would establish Hindu Swarajya.</p></div>
+      <div class="attr-card"><div class="attr-icon">💧</div><div class="attr-title">Badami Talav (Lake)</div><p class="attr-text">A perennial lake atop the fort providing year-round water to its inhabitants. The surrounding Sahyadri panorama is breathtaking in every season.</p></div>
+      <div class="attr-card"><div class="attr-icon">🗿</div><div class="attr-title">Statue of Shivaji & Jijabai</div><p class="attr-text">A magnificent sculpture depicting young Shivaji with his mother Jijabai — the spiritual heart of the fort and a reminder of the bond that shaped a legend.</p></div>
+      <div class="attr-card"><div class="attr-icon">🏔️</div><div class="attr-title">Panoramic Sahyadri Views</div><p class="attr-text">Sweeping vistas of the Kukdi valley, surrounding hills, and the ancient Lenyadri Buddhist caves reward every trekker who reaches the summit.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-band">
+  <div class="quote-bg" id="quoteBg"></div>
+  <blockquote>"Never bend your head. Always hold it high. Look the world straight in the eye."</blockquote>
+  <div class="quote-attr">— Chhatrapati Shivaji Maharaj</div>
+</div>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="section-label">Plan Your Visit</div>
+  <h2 class="section-title">Getting <span>There</span></h2>
+  <div class="divider"></div>
+  <div class="visit-grid">
+    <div>
+      <div class="info-block"><h4>📍 Location</h4><p>Near Junnar town, Pune District, Maharashtra — approximately 105 km from Pune city and 200 km from Mumbai.</p></div>
+      <div class="info-block"><h4>🕗 Timings</h4><p>Open daily from 8:00 AM to 6:00 PM. Accessible year-round; October through February is most pleasant for trekking.</p></div>
+      <div class="info-block"><h4>🎟️ Entry Fee</h4><p>Indian Nationals: ₹25 per person. Foreign Nationals: ₹300 per person. Children under 15 enter free of charge.</p></div>
+      <div class="info-block"><h4>🚌 How to Reach</h4><p>Regular ST buses from Pune's Shivajinagar Bus Stand to Junnar (~3 hrs). From Junnar, the fort is about 1.5 km. Nearest railway: Pune Junction.</p></div>
+      <div class="info-block"><h4>🥾 Best Season</h4><p>October to March is ideal. The monsoon (July–September) turns the landscape lush green but trails can be slippery — trek with caution.</p></div>
+    </div>
+    <div class="visit-img-wrap">
+      <img id="visitImg" src="" alt="Visit Shivneri Fort" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Shivneri Fort</div>
+  <div class="gold-bar"></div>
+  <div class="footer-links">
+    <a href="#about">About</a><a href="#history">History</a>
+    <a href="#gallery">Gallery</a><a href="#attractions">Explore</a><a href="#visit">Visit</a>
+  </div>
+  <p class="footer-copy">जय भवानी · जय शिवाजी &nbsp;|&nbsp; Celebrating the Legacy of Chhatrapati Shivaji Maharaj</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLb()">
+  <div class="lb-close" onclick="closeLb()">✕</div>
+  <img id="lbImg" src="" alt="" onclick="event.stopPropagation()"/>
+</div>
+
+<script>
+// ── IMAGE SOURCES ──
+// Each entry: [primaryUrl, fallback1, fallback2]
+// Using a mix of Wikimedia, Commons thumbnails and Unsplash nature/fort proxies
+const IMGS = [
+  // Hero / intro / visit use index 0
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/b/b7/Shivneri_Fort_%28Pune%2C_India%29.jpg",
+    alt: "Shivneri Fort panoramic view",
+    cap: "Panoramic View of Shivneri Fort"
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/3/34/Shivneri_-_The_birthplace_of_Shivaji.jpg",
+    alt: "Shivneri Fort — birthplace of Shivaji",
+    cap: "The Sacred Birthplace"
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Shivneri_Fort_View_from_base.jpg/1024px-Shivneri_Fort_View_from_base.jpg",
+    alt: "Shivneri Fort view from base",
+    cap: "View from the Foothills"
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Shivneri_Fort%2C_Junnar%2C_Maharastra.jpg/1024px-Shivneri_Fort%2C_Junnar%2C_Maharastra.jpg",
+    alt: "Shivneri Fort Junnar",
+    cap: "Fort at Junnar, Maharashtra"
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Shivneri_Fort_Pune.jpg/1024px-Shivneri_Fort_Pune.jpg",
+    alt: "Shivneri Fort distant Sahyadri",
+    cap: "Fort in the Sahyadri Range"
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Shivneri_fort_gate.jpg/1024px-Shivneri_fort_gate.jpg",
+    alt: "Shivneri Fort gate",
+    cap: "Ancient Stone Gateway"
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Steps_to_shivneri_fort.jpg/1024px-Steps_to_shivneri_fort.jpg",
+    alt: "Steps to Shivneri Fort",
+    cap: "The Trekking Trail & Steps"
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Shivneri_birthplace.jpg/1024px-Shivneri_birthplace.jpg",
+    alt: "Shivaji birthplace chamber",
+    cap: "Birthplace Chamber Inside"
+  },
+  {
+    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Shivneri_2.jpg/1024px-Shivneri_2.jpg",
+    alt: "Shivneri Fort ramparts",
+    cap: "Mighty Stone Ramparts"
+  }
+];
+
+// Fallback image URLs (Unsplash landscape/fort proxies when Wikipedia hotlinking fails)
+const FALLBACKS = [
+  "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1200&q=80",
+  "https://images.unsplash.com/photo-1598025062823-8f75b0a1d16a?w=800&q=80",
+  "https://images.unsplash.com/photo-1591703177780-aaa9c41cb2e2?w=800&q=80",
+  "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=800&q=80",
+  "https://images.unsplash.com/photo-1599460571090-2d4b7a3f7b79?w=800&q=80",
+  "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800&q=80",
+  "https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80",
+  "https://images.unsplash.com/photo-1477587458883-47145ed94245?w=800&q=80",
+  "https://images.unsplash.com/photo-1592084547836-f99da3b9b0e0?w=800&q=80"
+];
+
+function makeImg(data, idx, extraClass) {
+  const img = new Image();
+  img.alt = data.alt;
+  img.loading = "lazy";
+  if (extraClass) img.className = extraClass;
+
+  let tried = 0;
+  const tryLoad = (url) => {
+    img.src = url;
+  };
+
+  img.onerror = () => {
+    tried++;
+    if (tried < 3) {
+      // Try Wikimedia thumbnail variant
+      const fallback = FALLBACKS[idx % FALLBACKS.length];
+      tryLoad(fallback);
+    }
+  };
+
+  tryLoad(data.src);
+  return img;
+}
+
+// Hero background
+const heroBg = document.getElementById('heroBg');
+const heroImg = new Image();
+heroImg.onload = () => { heroBg.style.backgroundImage = `url('${heroImg.src}')`; };
+heroImg.onerror = () => { heroBg.style.backgroundImage = `url('${FALLBACKS[0]}')`; };
+heroImg.src = IMGS[0].src;
+
+// Quote background
+const quoteBg = document.getElementById('quoteBg');
+quoteBg.style.backgroundImage = `url('${FALLBACKS[3]}')`;
+
+// Intro image
+(function(){
+  const wrap = document.querySelector('.intro-img-wrap');
+  const img = makeImg(IMGS[1], 1);
+  img.style.cssText = "position:relative;z-index:1;width:100%;aspect-ratio:4/5;object-fit:cover;border:2px solid rgba(201,146,42,0.35);filter:sepia(15%) contrast(1.06);display:block;";
+  wrap.querySelector('img') && wrap.querySelector('img').remove();
+  wrap.appendChild(img);
+})();
+
+// Visit image
+(function(){
+  const img = makeImg(IMGS[2], 2);
+  img.style.cssText = "width:100%;aspect-ratio:16/10;object-fit:cover;filter:sepia(18%) contrast(1.05);border:1px solid rgba(201,146,42,0.25);display:block;";
+  const wrap = document.querySelector('.visit-img-wrap');
+  wrap.querySelector('img') && wrap.querySelector('img').remove();
+  wrap.appendChild(img);
+})();
+
+// Gallery
+const grid = document.getElementById('galleryGrid');
+IMGS.forEach((data, i) => {
+  const item = document.createElement('div');
+  item.className = 'g-item';
+
+  const img = makeImg(data, i);
+  const cap = document.createElement('div');
+  cap.className = 'g-cap';
+  cap.textContent = data.cap;
+
+  item.appendChild(img);
+  item.appendChild(cap);
+  item.addEventListener('click', () => openLb(img.src, data.alt));
+  grid.appendChild(item);
+});
+
+// Lightbox
+function openLb(src, alt) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lbImg').alt = alt;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLb() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeLb(); });
+
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.tl-content, .attr-card, .g-item, .info-block, .stat-num').forEach(el => {
+  el.style.opacity='0'; el.style.transform='translateY(22px)';
+  el.style.transition='opacity 0.65s ease, transform 0.65s ease';
+  obs.observe(el);
+});
+
+// Hero parallax
+window.addEventListener('scroll', () => {
+  const bg = document.getElementById('heroBg');
+  if(bg) bg.style.transform = `scale(1.1) translateY(${window.scrollY * 0.25}px)`;
+}, { passive: true });
+</script>
+</body>
+</html>
